@@ -6,7 +6,17 @@ async function loadFeaturedBikes() {
 
   try {
     const { api } = window.WheelHouseAPI;
-    const { bikes } = await api.get('/bikes?sort=rating');
+
+    // Promise.race: whichever settles first "wins".
+    // - fetchPromise  → resolves with the bikes data once the server responds.
+    // - timeoutPromise → rejects after 10 seconds if the server is too slow.
+    // In normal usage the fetch wins every time; the timeout is a safety net.
+    const timeoutPromise = new Promise((_, reject) =>
+      setTimeout(() => reject(new Error('Request timed out — please refresh.')), 10000)
+    );
+    const fetchPromise = api.get('/bikes?sort=rating');
+    const { bikes } = await Promise.race([fetchPromise, timeoutPromise]);
+
     const featured = bikes.slice(0, 4);
 
     if (featured.length === 0) {

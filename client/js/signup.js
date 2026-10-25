@@ -57,10 +57,13 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.innerHTML = `${window.WheelHouseLoader.inlineHTML('sm')}Creating account...`;
 
     try {
-      const { api, saveSession } = window.WheelHouseAPI;
+      const { api, saveSessionAsync } = window.WheelHouseAPI;
       const { token, user } = await api.post('/auth/signup', { name, email, password });
-      saveSession(token, user, true);
-      window.location.href = 'dashboard.html';
+      // Use the Promise-based helper so we can explicitly chain the redirect
+      // after the session is written — clear intent, same behaviour.
+      saveSessionAsync(token, user, true).then(() => {
+        window.location.href = 'dashboard.html';
+      });
     } catch (err) {
       showFormError(err.message);
       submitBtn.disabled = false;

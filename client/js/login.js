@@ -58,10 +58,14 @@ document.addEventListener('DOMContentLoaded', () => {
     submitBtn.innerHTML = `${window.WheelHouseLoader.inlineHTML('sm')}Logging in...`;
 
     try {
-      const { api, saveSession } = window.WheelHouseAPI;
+      const { api, saveSessionAsync } = window.WheelHouseAPI;
       const { token, user } = await api.post('/auth/login', { email, password });
-      saveSession(token, user, remember);
-      window.location.href = getRedirectTarget();
+      // saveSessionAsync returns a Promise that resolves once the token and
+      // user are written to storage.  We .then() into the redirect so the
+      // navigation only fires after the session is guaranteed to be saved.
+      saveSessionAsync(token, user, remember).then(() => {
+        window.location.href = getRedirectTarget();
+      });
     } catch (err) {
       showFormError(err.message);
       submitBtn.disabled = false;

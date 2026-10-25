@@ -216,8 +216,10 @@ document.addEventListener('DOMContentLoaded', () => {
   if (!user) return;
 
   initTabs();
-  loadBikes();
-  loadBookingsAndStats();
+
+  // Both panels are independent — fire them in parallel with Promise.all so
+  // the page renders as soon as whichever finishes last is done.
+  Promise.all([loadBikes(), loadBookingsAndStats()]);
 
   document.getElementById('add-bike-btn').addEventListener('click', () => {
     renderBikeForm();

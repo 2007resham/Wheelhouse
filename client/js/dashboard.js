@@ -56,15 +56,16 @@ async function cancelBooking(id, btn) {
   if (!confirm('Cancel this booking?')) return;
   btn.disabled = true;
   btn.innerHTML = `${window.WheelHouseLoader.inlineHTML('sm')}Cancelling...`;
-  try {
-    const { api } = window.WheelHouseAPI;
-    await api.delete(`/bookings/${id}`, { auth: true });
-    loadRentals();
-  } catch (err) {
-    alert(`Couldn't cancel booking: ${err.message}`);
-    btn.disabled = false;
-    btn.textContent = 'Cancel';
-  }
+  const { api } = window.WheelHouseAPI;
+  // api.delete returns a Promise.  We chain .then(loadRentals) so the list
+  // refreshes only after the cancellation is confirmed by the server.
+  api.delete(`/bookings/${id}`, { auth: true })
+    .then(() => loadRentals())
+    .catch((err) => {
+      alert(`Couldn't cancel booking: ${err.message}`);
+      btn.disabled = false;
+      btn.textContent = 'Cancel';
+    });
 }
 
 function initTabs() {

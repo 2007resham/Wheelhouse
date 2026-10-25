@@ -20,6 +20,16 @@ function saveSession(token, user, remember) {
   store.setItem(USER_KEY, JSON.stringify(user));
 }
 
+// Promise-wrapped version of saveSession.
+// Returns a resolved Promise so callers can chain .then() if they want,
+// making the "write to storage then redirect" flow explicitly promise-based.
+function saveSessionAsync(token, user, remember) {
+  return new Promise((resolve) => {
+    saveSession(token, user, remember);
+    resolve();
+  });
+}
+
 function clearSession() {
   localStorage.removeItem(TOKEN_KEY);
   localStorage.removeItem(USER_KEY);
@@ -63,4 +73,4 @@ const api = {
   delete: (path, opts) => apiRequest(path, { ...opts, method: 'DELETE' }),
 };
 
-window.WheelHouseAPI = { api, getToken, getStoredUser, saveSession, clearSession, updateStoredUser };
+window.WheelHouseAPI = { api, getToken, getStoredUser, saveSession, saveSessionAsync, clearSession, updateStoredUser };
