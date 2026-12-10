@@ -11,6 +11,21 @@ Built for a second-year front-end engineering group project. Vanilla HTML/CSS/JS
 - **Database:** SQLite via Node's built-in `node:sqlite` module — a single `wheelhouse.db` file, no external database server needed
 - **Auth:** JWT + bcrypt password hashing
 
+## Frontend concepts used in this project
+
+This app deliberately uses vanilla JavaScript, so the React topics from the project brief are represented with their vanilla equivalents instead of adding React and changing the app architecture:
+
+| Topic | Where it appears |
+|---|---|
+| `useState` concept | `client/js/browse.js` keeps current filter values in `browseState` and updates the bike results when they change. |
+| `useEffect` concept | Page scripts register `DOMContentLoaded` handlers to load data and initialize UI after the page is ready. |
+| `useContext` concept | `client/js/api.js` exposes shared session and API helpers through `window.WheelHouseAPI`, which page scripts consume. |
+| Images through an array | Bike results are arrays from the API and are rendered with `bikes.map(...)` through `renderBikeCard`. |
+| Local storage | `client/js/api.js` stores remembered login sessions; the browse page also saves filters so they are restored after revisiting it. |
+| Promises | The API wrapper returns Promises; page scripts use `async`/`await`, and the landing page uses `Promise.race` for its request timeout. |
+
+These are conceptual equivalents, not React hooks: the project remains framework-free, and its existing routes, API, and page behavior remain in place.
+
 ## Getting started
 
 Requires **Node.js 22.5+** (for the built-in `node:sqlite` module).
