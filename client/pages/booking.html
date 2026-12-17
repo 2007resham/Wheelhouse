@@ -46,35 +46,7 @@
     })();
   </script>
 
-  <header class="navbar">
-    <div class="container">
-      <a href="../index.html" class="nav-logo">
-        <span class="wheel-icon"></span>
-        WheelHouse
-      </a>
-      <nav class="nav-links">
-        <a href="../index.html">Home</a>
-        <a href="browse.html">Browse Bikes</a>
-      </nav>
-      <div class="nav-actions" id="nav-auth-slot"></div>
-      <button class="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </header>
-
-  <main class="booking-page">
-    <div class="container booking-container">
-      <div id="booking-content">
-        <p class="text-center">Loading booking details...</p>
-      </div>
-    </div>
-  </main>
-
-  <script src="../js/api.js"></script>
-  <script src="../js/loader.js"></script>
-  <script src="../js/splash.js"></script>
-  <script src="../js/auth.js"></script>
-  <script src="../js/booking.js"></script>
+  <div id="root"></div>
+  <script type="module" src="../src/entries/booking.jsx"></script>
 </body>
 </html>
